@@ -40,7 +40,7 @@ for (const file of files.sort()) {
 const result = spawnSync(compiler, files.map(file => './' + file), { cwd: output, encoding: 'utf8', timeout: 30000, maxBuffer: 16 * 1024 * 1024, windowsHide: true })
 const failures = result.error || result.status !== 0 ? [{ file: 'WXSS', reason: result.error?.message || result.stderr || result.stdout || `exit=${result.status}` }] : []
 const report = { status: failures.length ? 'failed' : 'passed', compiler, checkedAt: new Date().toISOString(), files: hashes, failures }
-const reportPath = path.join(root, 'backups/weapp-native/result.json')
+const reportPath = path.join(root, process.env.TARO_APP_EDITION === 'member' ? 'backups/member-edition/native-wxss.json' : 'backups/weapp-native/result.json')
 await mkdir(path.dirname(reportPath), { recursive: true })
 await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n')
 if (failures.length) {
