@@ -1,0 +1,35 @@
+.page.member-page {
+  display: flex; flex-direction: column; min-height: 0; height: 100vh; height: 100dvh;
+  overflow: hidden; padding-bottom: 0; background: #faf9f3;
+  .member-header { flex-shrink: 0; padding: 20px 32px 26px; border-bottom: 1px solid #e6e9df; }
+  .member-brand-row { display: flex; align-items: center; gap: 16px; margin: 18px 0 24px; }
+  .member-seal { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; height: 70px; border: 1px solid #b38769; border-radius: 3px; color: #987559; font: 24px/1.15 'Songti SC', serif; }
+  .member-brand { font: 38px/1.4 'Songti SC', serif; letter-spacing: 4px; }
+  .member-brand-sub { font-size: 17px; letter-spacing: 5px; color: #88927e; }
+  .heading { font-size: 40px; }
+  .member-caption { display: block; color: #7b8676; font-size: 25px; line-height: 1.8; margin-top: 10px; overflow-wrap: break-word; }
+  .member-scroll { flex: 1; min-height: 0; height: 0; }
+  .member-content { padding: 28px 32px calc(36px + env(safe-area-inset-bottom)); }
+  .member-welcome { padding: 30px; border: 1px solid #dce4d6; border-radius: 22px; background: #f1f4ea; }
+  .member-welcome-kicker { font-size: 23px; color: #78866c; }
+  .member-welcome-title { font-size: 34px; font-weight: 500; line-height: 1.6; margin-top: 12px; overflow-wrap: break-word; }
+  .member-sign-in { justify-content: space-between; gap: 24px; width: 100%; margin-top: 28px; }
+  .member-sign-in > text, .member-sign-in > taro-text-core { font-size: 32px; }
+  .member-private-note { display: block; margin-top: 16px; color: #89907f; font-size: 21px; line-height: 1.8; }
+  .member-greeting { font-size: 27px; line-height: 1.7; color: #596e56; }
+  .member-balance-summary { margin-top: 18px; }
+  .member-shortcuts { margin-top: 28px; border: 1px solid #e0e5d9; border-radius: 20px; overflow: hidden; background: #fff; }
+  .member-shortcut { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; padding: 26px 28px; text-align: left; }
+  .member-shortcut + .member-shortcut { border-top: 1px solid #edf0e7; }
+  .member-shortcut-copy { flex: 1; min-width: 0; color: #89907f; font-size: 23px; line-height: 1.8; }
+  .member-shortcut-copy > text, .member-shortcut-copy > taro-text-core { display: block; }
+  .member-shortcut-title { color: #405c49; font-size: 28px; margin-bottom: 3px; }
+  .member-chevron { flex-shrink: 0; color: #96a08c; font-size: 38px; }
+  .member-help { margin: 28px 2px 0; color: #8a9381; font-size: 23px; line-height: 1.9; }
+  .member-help > view, .member-help > taro-view-core { color: #64775c; margin-bottom: 8px; }
+  .member-help > text, .member-help > taro-text-core { display: block; }
+  .member-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 34px; color: #98a08f; font-size: 20px; }
+  .member-footer > view, .member-footer > taro-view-core { display: flex; align-items: center; gap: 14px; }
+  .member-footer button, .member-footer taro-button-core { color: #7f8b74; font-size: 21px; min-height: 60px; padding: 10px 0; }
+  .member-error { padding: 24px; background: #fbefe8; border-radius: 14px; color: #965e47; font-size: 25px; }
+}

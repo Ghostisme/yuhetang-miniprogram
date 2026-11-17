@@ -42,6 +42,8 @@ async function fixture({failRecord=false,failNative=false,signedIn=true}={}){
       if(name==='../utils/session')return load('src/utils/session.ts')
       if(name==='../utils/launch-mode')return load('src/utils/launch-mode.ts')
       if(name==='./launch-mode')return load('src/services/launch-mode.ts')
+      if(name.endsWith('/client-edition'))return load('src/utils/client-edition.ts')
+      if(name.endsWith('/member-documents'))return load('src/config/member-documents.ts')
       if (name.endsWith('/i18n')) return i18nFixture
       if (name.endsWith('/components/LanguageSwitcher')) return { default: 'LanguageSwitcher' }
       throw new Error('Unexpected fixture import: '+name)

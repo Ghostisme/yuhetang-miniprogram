@@ -1,6 +1,8 @@
 import { defineConfig } from '@tarojs/cli'
 
 const isDevelopment = process.env.NODE_ENV !== 'production'
+const edition = process.env.TARO_APP_EDITION || 'full'
+if (!['full', 'member'].includes(edition)) throw new Error('TARO_APP_EDITION 仅支持 full 或 member。')
 const apiBase = process.env.TARO_APP_API_BASE ?? (isDevelopment && process.env.TARO_ENV === 'h5'
   ? ''
   : 'https://mp-admin.hetuonian.cn')
@@ -22,6 +24,7 @@ export default defineConfig<'webpack5'>({
   defineConstants: {
     API_BASE_URL: JSON.stringify(apiBase),
     ENABLE_DEV_LOGIN: JSON.stringify(process.env.TARO_APP_DEV_LOGIN === 'true' && isDevelopment),
+    MEMBER_EDITION: JSON.stringify(edition === 'member'),
   },
   mini: { postcss: { pxtransform: { enable: true }, cssModules: { enable: false } } },
   h5: {

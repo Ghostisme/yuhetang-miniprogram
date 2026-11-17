@@ -5,6 +5,7 @@ import Taro, { useDidHide, useDidShow } from '@tarojs/taro'
 import { Button, Checkbox, CheckboxGroup, Image, Label, ScrollView, Text, View } from '@tarojs/components'
 import { authorizeCustomerLogin, cancelCustomerLogin, isWeapp, toastError } from '../services/api'
 import { isTabPage } from '../utils/session'
+import { memberEdition, memberHome } from '../utils/client-edition'
 import { customerActionAvailable } from '../services/launch-mode'
 import space from '../assets/login/space.jpg'
 import reception from '../assets/login/reception.jpg'
@@ -70,12 +71,12 @@ export function CustomerLoginHero({ onSignedIn, withTabbar = false, error: pageE
     <View className='login-hero-shade' />
     <View className='login-hero-brand'><Text className='login-hero-brand-name'>{t("裕和堂")}</Text><Text className='login-hero-brand-english'>YU Health</Text></View>
     <View className='login-hero-content'>
-      <View className='login-hero-title'>{t("留一段时光")}<Text>{t("好好照顾自己")}</Text></View>
-      <View className='login-hero-subtitle'>{t("一份东方养护，一次安心相遇。")}</View>
+      <View className='login-hero-title'>{t(memberEdition ? '您的会员资料' : '留一段时光')}<Text>{t(memberEdition ? '随时安心查阅' : '好好照顾自己')}</Text></View>
+      <View className='login-hero-subtitle'>{t(memberEdition ? '余额 · 消费记录 · 个人资料' : '一份东方养护，一次安心相遇。')}</View>
       {(auth.error || pageError) && <View className='login-error' role='alert'>{t(auth.error || pageError)}</View>}
       <Button className='login-hero-submit' loading={auth.busy} disabled={auth.busy} onClick={() => { void auth.signIn() }}>{auth.busy ? t('正在登录…') : t('登录')}</Button>
       <LoginConsent auth={auth} hero />
-      <Button className='login-hero-browse' disabled={auth.busy} onClick={() => { void Taro.switchTab({ url: '/pages/stores/index' }).catch(toastError) }}>{t("先看看门店")}<Text>›</Text></Button>
+      <Button className='login-hero-browse' disabled={auth.busy} onClick={() => { void Taro.switchTab({ url: memberEdition ? memberHome : '/pages/stores/index' }).catch(toastError) }}>{t(memberEdition ? '返回会员中心' : '先看看门店')}<Text>›</Text></Button>
     </View>
   </View>
 }

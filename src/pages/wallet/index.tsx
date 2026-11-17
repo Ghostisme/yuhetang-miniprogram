@@ -11,6 +11,7 @@ import { useMemberWallet } from '../../hooks/useMemberWallet'
 import { request } from '../../services/api'
 import type { CustomerProfile } from '../../types'
 import MemberSyncStatus from '../../components/MemberSyncStatus'
+import { isTabPage } from '../../utils/session'
 import './index.scss'
 
 type Entry={id:string;kind:string;deltaFen:number;balanceAfterFen:number;businessAt:string}
@@ -69,7 +70,7 @@ function WalletPage(){
   if(!signedIn)return <View className={`page wallet-page locale-${locale}`}><CustomerLoginHero onSignedIn={()=>{}}/></View>
   return <View className={`page wallet-page locale-${locale}`}><View className='wallet-header'><View className='customer-heading-top'><Text className='eyebrow'>YOUR MEMBERSHIP</Text><LanguageSwitcher compact/></View><View className='heading'>{t('会员余额')}</View><Text className='wallet-caption'>{t('各门店账户分别记录，充值与消费有迹可查。')}</Text>{profile?.phoneVerified&&<View className='wallet-live-bar'><View><Text className='wallet-live-status'>{t('自动读取最新已同步数据')}</Text>{fetchedAt>0&&<Text className='wallet-query-time'>{t('查询于 {time}',{time:new Date(fetchedAt).toLocaleTimeString(locale==='zh'?'zh-CN':locale==='ja'?'ja-JP':'en-GB')})}</Text>}</View><Button className='wallet-link wallet-refresh' disabled={walletLoading} onClick={refreshBalance}>{t(walletLoading?'查询中…':'刷新余额')}</Button></View>}</View>
     <ScrollView scrollY className='wallet-scroll'><View className='wallet-content'><MemberSyncStatus sync={lookup?.sourceSync}/>
-      <Button className='wallet-consumption-entry' onClick={()=>{void Taro.navigateTo({url:'/pages/consumption/index'})}}><View className='wallet-account-top'><Text>{t('消费记录')}</Text><Text>›</Text></View><Text className='wallet-account-label'>{t('查看消费门店、项目、金额与时间')}</Text></Button>
+      <Button className='wallet-consumption-entry' onClick={()=>{const options={url:'/pages/consumption/index'};void (isTabPage(options.url)?Taro.switchTab(options):Taro.navigateTo(options))}}><View className='wallet-account-top'><Text>{t('消费记录')}</Text><Text>›</Text></View><Text className='wallet-account-label'>{t('查看消费门店、项目、金额与时间')}</Text></Button>
       {error&&<View className='wallet-error' role='alert'>{t(error)}<Button className='secondary' onClick={()=>{void load()}}>{t('重新加载')}</Button></View>}
       {walletError&&<View className='wallet-error wallet-balance-error' role='alert'>{t(lookup?'余额暂未更新，当前显示上次查询结果。':walletError)}<Button className='secondary' onClick={refreshBalance}>{t('重新加载')}</Button></View>}
       {loading&&!profile&&<View className='wallet-empty'>{t('正在加载…')}</View>}

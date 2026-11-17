@@ -5,6 +5,8 @@ import Taro, { useRouter } from '@tarojs/taro'
 import { Button, Text, View } from '@tarojs/components'
 import { isWeapp } from '../../services/api'
 import { LOGIN_CONSENT_VERSION } from '../../utils/session'
+import { memberEdition, memberHome } from '../../utils/client-edition'
+import { memberTerms, memberPrivacy, MEMBER_CONSENT_VERSION } from '../../config/member-documents'
 import './index.scss'
 
 const terms = [
@@ -28,10 +30,10 @@ function Legal() {
   const privacyPage = useRouter().params.kind === 'privacy'
   return <View className={`page legal-page locale-${locale}`}><LanguageSwitcher /><View className='section'>
     <Text className='eyebrow'>YU Health · SERVICE</Text><View className='heading'>{privacyPage ? t('隐私说明') : t('用户协议')}</View>
-    <View className='muted'>{t("更新日期：")}{LOGIN_CONSENT_VERSION}</View>
-    {(privacyPage ? privacy : terms).map(([title, content]) => <View className='legal-section' key={title}><View>{t(title)}</View><Text>{t(content)}</Text></View>)}
+    <View className='muted'>{t("更新日期：")}{memberEdition ? MEMBER_CONSENT_VERSION : LOGIN_CONSENT_VERSION}</View>
+    {(memberEdition ? privacyPage ? memberPrivacy : memberTerms : privacyPage ? privacy : terms).map(([title, content]) => <View className='legal-section' key={title}><View>{t(title)}</View><Text>{t(content)}</Text></View>)}
     {privacyPage && isWeapp && <Button className='secondary' onClick={() => { void Taro.openPrivacyContract({ fail: () => { void Taro.showToast({ title: t('暂时无法打开，请在小程序设置中查看隐私保护指引。'), icon: 'none' }) } }) }}>{t("查看微信隐私保护指引")}</Button>}
-    <Button className='secondary' onClick={() => { if (Taro.getCurrentPages().length > 1) void Taro.navigateBack(); else void Taro.switchTab({ url: '/pages/home/index' }) }}>{t("返回")}</Button>
+    <Button className='secondary' onClick={() => { if (Taro.getCurrentPages().length > 1) void Taro.navigateBack(); else void Taro.switchTab({ url: memberEdition ? memberHome : '/pages/home/index' }) }}>{t("返回")}</Button>
   </View></View>
 }
 

@@ -8,9 +8,9 @@ import ts from 'typescript'
 
 // Exercise the actual Taro API adapter with a deterministic native SDK.
 // No real login, subscription, customer message or network request is made.
-function fixture({platform='weapp',code='one-use-wechat-code',initialToken=''}={}) {
+function fixture({platform='weapp',code='one-use-wechat-code',initialToken='',member=false}={}) {
   const storage=new Map<string,unknown>([['yht-session-context','https://fixture.invalid|wechat']])
-  if(initialToken) { storage.set('yht-token',initialToken); storage.set('yht-login-consent',JSON.stringify({version:'2026-11-08'})) }
+  if(initialToken) { storage.set('yht-token',initialToken); storage.set('yht-login-consent',JSON.stringify({version:member?'2026-11-16':'2026-11-08'})) }
   const calls:any[]=[],listeners=new Set<()=>void>()
   let respond=async (input:any):Promise<any>=>({statusCode:200,header:{},data:input.url.endsWith('/api/auth/wechat')?{token:'new-wechat-session'}:[]})
   const sdk={
@@ -32,17 +32,36 @@ function fixture({platform='weapp',code='one-use-wechat-code',initialToken=''}={
       if(name==='../utils/session')return load('src/utils/session.ts')
       if(name==='../utils/launch-mode')return load('src/utils/launch-mode.ts')
       if(name==='./launch-mode')return load('src/services/launch-mode.ts')
+      if(name.endsWith('/client-edition'))return load('src/utils/client-edition.ts')
+      if(name.endsWith('/member-documents'))return load('src/config/member-documents.ts')
       if (name.endsWith('/i18n')) return i18nFixture
       if (name.endsWith('/components/LanguageSwitcher')) return { default: 'LanguageSwitcher' }
       throw new Error('Unexpected fixture import: '+name)
     }
-    vm.runInNewContext(source,{module,exports:module.exports,require,API_BASE_URL:'https://fixture.invalid',ENABLE_DEV_LOGIN:false,process:{env:{TARO_ENV:platform}},console,Date,Math,setTimeout,clearTimeout})
+    vm.runInNewContext(source,{module,exports:module.exports,require,API_BASE_URL:'https://fixture.invalid',ENABLE_DEV_LOGIN:false,MEMBER_EDITION:member,process:{env:{TARO_ENV:platform}},console,Date,Math,setTimeout,clearTimeout})
     modules.set(path,module.exports);return module.exports
   }
   return {api:load('src/services/api.ts'),launch:load('src/services/launch-mode.ts'),calls,storage,setRespond:(fn:typeof respond)=>{respond=fn}}
 }
 
 const construction={enabled:true,revision:1,updatedAt:'',title:{zh:'温馨提示',en:'Notice',ja:'ご案内'},message:{zh:'小程序正在建设中，暂仅供浏览。',en:'Browse only.',ja:'閲覧のみ'}}
+
+test('member release cannot send service, booking, chat or payment requests through the actual HTTP adapter', async () => {
+  const { api, calls } = fixture({ initialToken: 'member-session', member: true })
+  await api.request('/api/me/wallets')
+  assert.equal(calls.filter(c => c.type === 'request').length, 1)
+  for (const [path, method] of [['/api/site', 'GET'], ['/api/appointments', 'POST'], ['/api/me/appointments/old/cancel', 'POST'], ['/api/me/chats', 'POST'], ['/api/me/appointments/old/payment/start', 'POST']]) {
+    await assert.rejects(api.request(path, { method }), /会员资料、余额与消费记录/)
+  }
+  assert.equal(calls.filter(c => c.type === 'request').length, 1, 'Rejected product operations never reach the native network SDK')
+})
+
+test('member sign-in replaces an old booking return link with the member home destination', async () => {
+  const { api, calls } = fixture({ member: true })
+  await api.openCustomerLogin('/pages/booking/index?storeId=shanghai')
+  assert.match(calls.find(c => c.type === 'navigate').url, /returnTo=%2Fpages%2Fmember%2Findex$/)
+  assert.equal(calls.some(c => c.type === 'wx.login'), false)
+})
 test('construction mode blocks login, private mutations and contact before native or network operations',async()=>{
   const {api,launch,calls}=fixture({initialToken:'customer'})
   launch.receiveLaunchStatus(construction)

@@ -74,7 +74,7 @@ test('store filter identity and gallery images survive localization and Chinese 
 })
 
 test('both dictionaries contain complete reviewed translations and preserve all numeric prices', () => {
-  for (const file of ['messages', 'content']) {
+  for (const file of ['messages', 'content', 'member-messages']) {
     const dictionary = JSON.parse(readFileSync(`src/i18n/${file}.json`, 'utf8')) as Record<string, { en: string; ja: string }>
     for (const [source, translations] of Object.entries(dictionary)) {
       for (const language of ['en', 'ja'] as const) {

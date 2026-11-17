@@ -1,4 +1,6 @@
-export default defineAppConfig({
+import { memberAppConfig } from './config/member-app'
+
+export default defineAppConfig(process.env.TARO_APP_EDITION === 'member' ? memberAppConfig : {
   pages: ['pages/home/index', 'pages/catalog/index', 'pages/stores/index', 'pages/contact/index', 'pages/orders/index', 'pages/booking/index', 'pages/chat/index', 'pages/store-detail/index', 'pages/login/index', 'pages/legal/index', 'pages/profile/index', 'pages/wallet/index', 'pages/consumption/index'],
   window: { navigationBarTitleText: '裕和堂', navigationBarBackgroundColor: '#faf9f3', navigationBarTextStyle: 'black', backgroundColor: '#faf9f3' },
   tabBar: {

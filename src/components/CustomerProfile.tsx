@@ -7,6 +7,7 @@ import { Button, Checkbox, CheckboxGroup, Input, Label, Text, View } from '@taro
 import { hasCustomerSession, isWeapp, request } from '../services/api'
 import type { CustomerProfile } from '../types'
 import MemberBalanceSummary from './MemberBalanceSummary'
+import { memberEdition } from '../utils/client-edition'
 import './CustomerProfile.scss'
 
 export default function CustomerProfileCard({ onChanged, showWallet = true, requirePhone = false }: { onChanged?: (profile: CustomerProfile) => void; showWallet?: boolean; requirePhone?: boolean }) {
@@ -34,7 +35,7 @@ export default function CustomerProfileCard({ onChanged, showWallet = true, requ
   function validate() {
     if (!customerActionAvailable()) return false
     if (!name.trim()) { setError(t('请填写您的姓名或称呼。')); return false }
-    if (!agreed) { setError(t('请先同意将资料用于客户档案与预约联系。')); return false }
+    if (!agreed) { setError(t(memberEdition ? '请先同意将资料用于会员档案匹配与查询。' : '请先同意将资料用于客户档案与预约联系。')); return false }
     return true
   }
   async function save(code?: string) {
@@ -51,13 +52,13 @@ export default function CustomerProfileCard({ onChanged, showWallet = true, requ
     finally { sending.current = false; if (alive.current) setBusy(false) }
   }
   return <View className='customer-profile-card'>
-    <View className='profile-card-header'><View><View className='profile-card-title'>{profile?.complete ? profile.name : t('完善客户资料')}</View><View className='profile-card-caption'>{profile?.phoneVerified ? t('{phone} · 微信手机号已授权', { phone: profile.phone }) : t('留下称呼与联系电话，让门店更好地接待您。')}</View></View>
-      {profile && <Text className={`profile-member ${profile.memberVerified ? 'is-member' : ''}`}>{profile.memberVerified ? t(profile.memberGrade) || t('会员') : t('非会员')}</Text>}
+    <View className='profile-card-header'><View><View className='profile-card-title'>{profile?.complete ? profile.name : t('完善客户资料')}</View><View className='profile-card-caption'>{profile?.phoneVerified ? t('{phone} · 微信手机号已授权', { phone: profile.phone }) : t(memberEdition ? '授权本人手机号，关联已有会员档案。' : '留下称呼与联系电话，让门店更好地接待您。')}</View></View>
+      {profile && <Text className={`profile-member ${profile.memberVerified ? 'is-member' : ''}`}>{profile.memberVerified ? t(profile.memberGrade) || t('会员') : t(memberEdition ? '会员资料待核实' : '非会员')}</Text>}
     </View>
-    {profile?.memberVerified&&<View className='profile-card-note'>{profile.memberStoreName?t('会员归属门店：{store}',{store:t(profile.memberStoreName)}):t('会员归属门店待核实，不影响预约。')}<View>{t('会员可选择其他门店预约；项目与接待按到店门店安排。')}</View></View>}
+    {profile?.memberVerified&&<View className='profile-card-note'>{profile.memberStoreName?t('会员归属门店：{store}',{store:t(profile.memberStoreName)}):t(memberEdition ? '会员归属门店待核实。' : '会员归属门店待核实，不影响预约。')}{!memberEdition && <View>{t('会员可选择其他门店预约；项目与接待按到店门店安排。')}</View>}</View>}
     {profile && (expanded || !profile.complete) && <View className='profile-card-form'>
       <View className='profile-field'><Text>{t("姓名 / 称呼")}</Text><Input value={name} maxlength={40} placeholder={t('请输入您的姓名或称呼')} disabled={busy} onInput={event => { dirty.current = true; setName(event.detail.value); setError('') }} /></View>
-      <CheckboxGroup onChange={event => { setAgreed(event.detail.value.includes('profile')); setError('') }}><Label className='profile-consent'><Checkbox value='profile' checked={agreed} disabled={busy} color='#405c49' /><Text>{t("同意将姓名与授权手机号用于客户档案、预约联系与会员匹配")}</Text></Label></CheckboxGroup>
+      <CheckboxGroup onChange={event => { setAgreed(event.detail.value.includes('profile')); setError('') }}><Label className='profile-consent'><Checkbox value='profile' checked={agreed} disabled={busy} color='#405c49' /><Text>{t(memberEdition ? '同意将姓名与授权手机号用于会员档案匹配与查询' : '同意将姓名与授权手机号用于客户档案、预约联系与会员匹配')}</Text></Label></CheckboxGroup>
       <View className='profile-action-row'>
         {requirePhone && profile.phoneVerified ? <Button className='primary' loading={busy} disabled={busy} onClick={() => { void save() }}>{t('保存资料并开始咨询')}</Button> : isWeapp ? <Button className='primary' loading={busy} disabled={busy} openType={ready && launch.ready && !launch.status?.enabled ? 'getPhoneNumber' : undefined}
           onClick={() => { if (!ready) validate() }}

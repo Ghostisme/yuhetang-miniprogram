@@ -6,6 +6,7 @@ import Taro from '@tarojs/taro'
 import type { Runtime } from '../types'
 import { newId, subscriptionIds, message } from '../utils/booking'
 import { CustomerSession, LoginRequiredError, loginReturnTarget, prepareSession } from '../utils/session'
+import { memberEdition, memberRequestAllowed } from '../utils/client-edition'
 export { LoginRequiredError } from '../utils/session'
 
 const base = API_BASE_URL.replace(/\/$/, '')
@@ -54,6 +55,7 @@ export function openCustomerLogin(returnTo?: string): Promise<unknown> {
 type Options = { method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; data?: object; headers?: Record<string, string> }
 
 export function request<T>(path: string, options: Options = {}): Promise<T> {
+  if (memberEdition && !memberRequestAllowed(path, options.method || 'GET')) return Promise.reject(new Error(t('当前版本提供会员资料、余额与消费记录查询。')))
   if (customerWrite(options.method || 'GET', path) && !customerActionAvailable()) return Promise.reject(new Error(constructionMessage()))
   const token = customerToken()
   const privateRequest = path.startsWith('/api/me/') || (path === '/api/appointments' && options.method === 'POST')
@@ -104,7 +106,7 @@ export function authorizeCustomerLogin(agreed: boolean): Promise<void> {
       if (!deviceId) { deviceId = newId(); Taro.setStorageSync('yht-device', deviceId) }
       result = await request('/api/auth/dev-customer', { method: 'POST', data: { deviceId } })
     } else {
-      if (!isWeapp) throw new Error(t('请在微信小程序内登录后办理预约；H5 可浏览门店与项目。'))
+      if (!isWeapp) throw new Error(t(memberEdition ? '请在微信小程序内登录后查询会员资料。' : '请在微信小程序内登录后办理预约；H5 可浏览门店与项目。'))
       const { code } = await Taro.login({ timeout: 10000 })
       if (!code) throw new Error(t('微信登录未完成，请重试。'))
       result = await request('/api/auth/wechat', { method: 'POST', data: { code } })

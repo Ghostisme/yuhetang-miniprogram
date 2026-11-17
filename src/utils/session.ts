@@ -1,10 +1,13 @@
+import { clientReturnTarget, clientTabPage, memberEdition } from './client-edition'
+import { MEMBER_CONSENT_VERSION } from '../config/member-documents'
+
 export interface SessionStorage {
   get(key: string): unknown
   set(key: string, value: string): void
   remove(key: string): void
 }
 
-export const LOGIN_CONSENT_VERSION = '2026-11-08'
+export const LOGIN_CONSENT_VERSION = memberEdition ? MEMBER_CONSENT_VERSION : '2026-11-08'
 
 function hasLoginConsent(storage: SessionStorage): boolean {
   try { return JSON.parse(String(storage.get('yht-login-consent'))).version === LOGIN_CONSENT_VERSION }
@@ -62,12 +65,9 @@ export class CustomerSession {
   }
 }
 
-const pages = ['home', 'catalog', 'stores', 'contact', 'orders', 'booking', 'chat', 'store-detail', 'profile', 'wallet', 'consumption']
 export function loginReturnTarget(value?: string): string {
-  if (!value || value.length > 1500 || /[\r\n#\\]/.test(value)) return '/pages/orders/index'
-  const path = value.split('?')[0]
-  return pages.some(page => path === `/pages/${page}/index`) ? value : '/pages/orders/index'
+  return clientReturnTarget(value)
 }
 export function isTabPage(value: string): boolean {
-  return ['home', 'catalog', 'stores', 'contact', 'orders'].some(page => value.split('?')[0] === `/pages/${page}/index`)
+  return clientTabPage(value)
 }

@@ -1,5 +1,6 @@
 import messages from './messages.json'
 import content from './content.json'
+import memberMessages from './member-messages.json'
 
 export const locales = ['zh', 'en', 'ja'] as const
 export type Locale = typeof locales[number]
@@ -16,7 +17,7 @@ export function normalizeLocale(value: unknown): Locale | null {
 
 export function translate(text: string | null | undefined, locale: Locale = 'zh', values: Record<string, string | number> = {}): string {
   if (!text) return ''
-  const template = locale === 'zh' ? text : (messages as Dictionary)[text]?.[locale] || (content as Dictionary)[text]?.[locale] || text
+  const template = locale === 'zh' ? text : (memberMessages as Dictionary)[text]?.[locale] || (messages as Dictionary)[text]?.[locale] || (content as Dictionary)[text]?.[locale] || text
   return template.replace(/\{(\w+)\}/g, (match, key: string) => Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match)
 }
 

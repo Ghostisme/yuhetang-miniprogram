@@ -2,6 +2,7 @@ import Taro from '@tarojs/taro'
 import { Button, Text, View } from '@tarojs/components'
 import { t, useI18n } from '../i18n'
 import { useMemberWallet } from '../hooks/useMemberWallet'
+import { isTabPage } from '../utils/session'
 import './MemberBalanceSummary.scss'
 
 export default function MemberBalanceSummary({ phoneVerified }: { phoneVerified: boolean }) {
@@ -18,7 +19,7 @@ export default function MemberBalanceSummary({ phoneVerified }: { phoneVerified:
     <View className='balance-summary-actions'>
       {phoneVerified && <Button className='balance-summary-refresh' disabled={loading} onClick={() => { void refresh() }}>{t(loading ? '查询中…' : '刷新余额')}</Button>}
       <Button className='balance-summary-detail' onClick={() => { void Taro.navigateTo({ url: '/pages/wallet/index' }) }}>{t('查看余额与明细')}<Text>›</Text></Button>
-      <Button className='balance-summary-detail balance-summary-consumption' onClick={() => { void Taro.navigateTo({ url: '/pages/consumption/index' }) }}>{t('消费记录')}<Text>›</Text></Button>
+      <Button className='balance-summary-detail balance-summary-consumption' onClick={() => { const options = { url: '/pages/consumption/index' }; void (isTabPage(options.url) ? Taro.switchTab(options) : Taro.navigateTo(options)) }}>{t('消费记录')}<Text>›</Text></Button>
     </View>
   </View>
 }

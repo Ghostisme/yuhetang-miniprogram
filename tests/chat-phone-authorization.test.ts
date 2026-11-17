@@ -27,6 +27,7 @@ function fixture({ requirePhone = true, phoneVerified = false, isWeapp = true } 
       return { ...profile }
     } }
     if (name.endsWith('/i18n')) return i18nFixture
+    if (name.endsWith('/client-edition')) return { memberEdition: false }
     if (name.endsWith('.scss') || name.endsWith('MemberBalanceSummary')) return { default: 'Wallet' }
       if(name==='../hooks/useLaunchStatus')return {useLaunchStatus:()=>({ready:true,status:{enabled:false}})}
       if(name==='../services/launch-mode')return {customerActionAvailable:()=>true}

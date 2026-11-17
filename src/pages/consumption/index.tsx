@@ -12,6 +12,7 @@ import { useConsumptionRecords, type ConsumptionRecord } from '../../hooks/useCo
 import { request } from '../../services/api'
 import type { CustomerProfile } from '../../types'
 import MemberSyncStatus from '../../components/MemberSyncStatus'
+import { memberEdition } from '../../utils/client-edition'
 import './index.scss'
 
 const money = (fen: number) => '¥' + (fen / 100).toFixed(2)
@@ -54,7 +55,7 @@ function ConsumptionPage() {
   useEffect(() => { if (detailId) { const next = data?.items.find(item => item.id === detailId); if (next) setDetail(next) } }, [data])
   if (!signedIn) return <View className={`page consumption-page locale-${locale}`}><CustomerLoginHero onSignedIn={() => {}} /></View>
   return <View className={`page consumption-page locale-${locale}`}>
-    <View className='consumption-header'><View className='customer-heading-top'><Text className='eyebrow'>YOUR CARE HISTORY</Text><LanguageSwitcher compact /></View><View className='consumption-title-row'><View className='heading'>{t(detailId ? '消费详情' : '消费记录')}</View><Button className='consumption-text-button' disabled={loading || detailLoading} onClick={() => { void refresh(); if (detailId) void openDetail(detailId) }}>{t('刷新')}</Button></View><Text className='consumption-caption'>{t('每一次养护，都有记录可查。')}</Text>
+    <View className='consumption-header'><View className='customer-heading-top'><Text className='eyebrow'>{memberEdition ? 'YOUR ACCOUNT HISTORY' : 'YOUR CARE HISTORY'}</Text><LanguageSwitcher compact /></View><View className='consumption-title-row'><View className='heading'>{t(detailId ? '消费详情' : '消费记录')}</View><Button className='consumption-text-button' disabled={loading || detailLoading} onClick={() => { void refresh(); if (detailId) void openDetail(detailId) }}>{t('刷新')}</Button></View><Text className='consumption-caption'>{t(memberEdition ? '按门店和日期，查阅已发生的消费。' : '每一次养护，都有记录可查。')}</Text>
       {profile?.phoneVerified && !detailId && <View className='consumption-filters'>
         <OptionSelect title={t('消费门店')} options={stores.map(item => t(item.name))} value={Math.max(0, stores.findIndex(item => item.id === store))} triggerClassName='consumption-filter' onChange={index => filter(() => setStore(stores[index]?.id || ''))} />
         <View className='consumption-date-filters'><Picker mode='date' value={from} end={to || undefined} onChange={event => filter(() => setFrom(String(event.detail.value)))}><View className='consumption-filter'>{from || t('开始日期')}<Text>⌄</Text></View></Picker><Text>—</Text><Picker mode='date' value={to} start={from || undefined} onChange={event => filter(() => setTo(String(event.detail.value)))}><View className='consumption-filter'>{to || t('结束日期')}<Text>⌄</Text></View></Picker></View>
