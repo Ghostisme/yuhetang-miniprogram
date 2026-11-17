@@ -53,12 +53,18 @@ function fixture() {
     return [node, ...collect(node.props.children)]
   }
   function nodes() { return collect(tree) }
+  function text(value: unknown): string {
+    if (typeof value === 'string' || typeof value === 'number') return String(value)
+    if (Array.isArray(value)) return value.map(text).join('')
+    if (value && typeof value === 'object' && 'props' in value) return text((value as Node).props.children)
+    return ''
+  }
   function clickTab(label: string) {
-    const button = nodes().find(node => node.type === 'Button' && node.props.children === label)
+    const button = nodes().find(node => node.type === 'Button' && text(node.props.children) === label)
     assert(button, label + ' tab exists'); button.props.onClick(); render()
   }
   function showPage() { show(); render() }
-  function activeTab() { return nodes().find(node => node.type === 'Button' && node.props.className === 'active')?.props.children }
+  function activeTab() { return text(nodes().find(node => node.type === 'Button' && node.props.className?.split(' ').includes('active'))) }
   render(); showPage()
   return { catalogState, previews, render, nodes, clickTab, showPage, activeTab }
 }

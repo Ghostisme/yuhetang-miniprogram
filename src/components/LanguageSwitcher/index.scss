@@ -1,10 +1,16 @@
 .page .language-switcher {
-  display: flex; flex-shrink: 0; justify-content: flex-end; padding: 12px 32px 0;
-  .language-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; margin: 0; padding: 8px 18px; border: 1px solid #dce4d7; border-radius: 40px; background: #fff; color: #49614f; font-size: 23px; line-height: 1.4; white-space: nowrap; }
-  .language-globe { font-size: 30px; line-height: 1; }
-  .language-chevron { font-size: 23px; opacity: .65; }
+  display: flex; flex-shrink: 0; justify-content: flex-end; padding: 8px 32px 0;
+  .language-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 68px; margin: 0; padding: 12px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--muted, #6d7c70); font-size: 24px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
+  .language-button-hover { background: var(--soft, #e9eddf); }
+  .language-name { display: block; white-space: nowrap; }
+  .language-globe { position: relative; flex-shrink: 0; width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 50%; opacity: .8; }
+  .language-meridian { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 12px; border: 2px solid currentColor; border-radius: 50%; transform: translateX(-50%); }
+  .language-equator { position: absolute; top: 50%; right: 0; left: 0; border-top: 2px solid currentColor; transform: translateY(-50%); }
+  .language-chevron { position: relative; flex-shrink: 0; width: 16px; height: 26px; opacity: .65; }
+  .language-chevron::after { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; content: ''; transform: translate(-50%, -70%) rotate(45deg); }
   &.compact { padding: 0; }
-  &.light .language-button { border-color: rgba(255,255,255,.45); background: rgba(20,38,26,.26); color: #fff; }
+  &.light .language-button { padding-right: 16px; padding-left: 16px; border-radius: 34px; background: rgba(20,38,26,.26); color: #fff; }
+  &.light .language-button-hover { background: rgba(20,38,26,.4); }
 }
 .customer-login-hero > .language-switcher { position: absolute; z-index: 2; top: calc(110px + env(safe-area-inset-top)); right: 38px; padding: 0; }
 .booking-header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }

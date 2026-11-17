@@ -36,15 +36,13 @@
   .heading, .title { letter-spacing: 1px; }
 }
 
-.customer-heading-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; min-height: 60px; }
+.customer-heading-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; min-height: 68px; }
 .customer-heading-top .eyebrow { flex: 1; min-width: 0; margin: 0; font-size: 17px; letter-spacing: 2px; overflow-wrap: break-word; }
 .page .customer-heading-top .language-switcher { position: static; padding: 0; flex: 0 0 auto; }
-.page .customer-heading-top .language-button { min-height: 56px; padding: 6px 16px; }
 .member-sync-status { padding: 20px 24px; margin-bottom: 22px; border: 1px solid #e0e6d9; border-radius: 16px; background: #f0f4ea; color: #63775c; font-size: 23px; line-height: 1.8; }
 .member-sync-status text, .member-sync-status span { display: block; }
 .member-sync-time { color: #7d8877; font-size: 22px; }
 .page.locale-en, .page.locale-ja {
-  .catalog-tabs .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .store-actions { flex-wrap: wrap; }
   .store-actions button, .store-actions taro-button-core { flex: 1 1 180px; }
   .order-actions { flex-wrap: wrap; }

@@ -20,6 +20,7 @@ async function fixture(width){
       const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Allow-Methods':'GET,OPTIONS'}
       if(req.method()==='OPTIONS')return route.fulfill({status:204,headers})
       if(req.method()==='GET'&&url.pathname==='/api/site')return route.fulfill({headers,json:site})
+      if(req.method()==='GET'&&url.pathname==='/api/launch-status')return route.fulfill({headers,json:{enabled:false,title:{},message:{},revision:0,updatedAt:''}})
       if(req.method()==='GET'&&url.pathname==='/api/runtime')return route.fulfill({headers,json:{customerTemplateIds:[],developmentLogin:false}})
       unknown.push(req.method()+' '+url.pathname);return route.fulfill({status:404,headers,json:{message:'Unmocked request blocked'}})
     }
@@ -37,7 +38,7 @@ try{
   for(const width of [320,390,414]){
     const page=await fixture(width)
     await page.goto(origin+'/#/pages/catalog/index')
-    await active(page).getByText('空间美学',{exact:true}).click()
+    await active(page).locator('.catalog-tab').filter({hasText:'空间美学'}).click()
     const target=active(page).locator('.gallery taro-image-core').nth(7)
     await target.scrollIntoViewIfNeeded()
     const before=await target.boundingBox();assert(before)

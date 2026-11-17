@@ -1,7 +1,11 @@
 .catalog-page {
+  .page-heading { padding-top:20px; }
   .catalog-tabs { padding:0 32px; }
-  .toolbar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-  .toolbar button, .toolbar taro-button-core { min-width:0; min-height:88px; padding:18px 12px; font-size:24px; white-space:normal; }
+  .catalog-tab-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-bottom:1px solid var(--line); }
+  .catalog-tab { position:relative; display:flex; min-width:0; min-height:76px; align-items:center; justify-content:center; padding:18px 6px 20px; border:0; border-radius:0; background:transparent; color:var(--muted); font-size:25px; font-weight:400; line-height:1.4; white-space:normal; }
+  .catalog-tab > text, .catalog-tab > taro-text-core { display:block; min-width:0; max-width:100%; }
+  .catalog-tab.active { color:var(--primary,#435e4b); font-weight:600; }
+  .catalog-tab-indicator { position:absolute; right:0; bottom:0; left:0; width:40px; height:4px; margin:0 auto; border-radius:2px; background:var(--primary,#435e4b); }
   .service-list { padding-top:24px; }
   .service-list .catalog-card { display:flex; margin-bottom:22px; }
   .service-list .catalog-card image, .service-list .catalog-card taro-image-core { flex-shrink:0; width:226px; height:auto; min-height:254px; }
