@@ -223,6 +223,18 @@
     "en": "Check the sync status or adjust your filters. Contact your store for details.",
     "ja": "同期状況や絞り込み条件をご確認ください。詳細は店舗へお問い合わせください。"
   },
+  "会员关联待核实": {
+    "en": "Membership link pending verification",
+    "ja": "会員情報との紐付けを確認中"
+  },
+  "手机号已授权，会员档案仍待核实。请向门店提供完整会员号或卡号，不代表您不是会员或余额为零。": {
+    "en": "Your phone number is verified, but your membership link still needs confirmation. Please provide your full member or card number to the store. This does not mean you are not a member or that your balance is zero.",
+    "ja": "電話番号は認証済みですが、会員情報との紐付けは確認が必要です。会員番号またはカード番号を省略せず店舗にお伝えください。非会員や残高ゼロという意味ではありません。"
+  },
+  "手机号已授权，会员关联尚待核实。请联系门店提供完整会员号或卡号，核实前不展示其他档案的余额与消费记录。": {
+    "en": "Your phone number is verified, but your membership link is pending. Please give the store your full member or card number. Balances and transactions from other profiles will not be shown until verification is complete.",
+    "ja": "電話番号は認証済みですが、会員情報との紐付けは未確認です。会員番号またはカード番号を店舗にお伝えください。確認が完了するまで、別の会員情報の残高や利用履歴は表示されません。"
+  },
   "酷鼠会员卡合计": {
     "en": "Ku52 card total",
     "ja": "酷鼠のカード残高合計"

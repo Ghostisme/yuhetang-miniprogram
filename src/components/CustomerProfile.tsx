@@ -32,6 +32,7 @@ export default function CustomerProfileCard({ onChanged, showWallet = true, requ
   useEffect(() => { alive.current = true; void load(); return () => { alive.current = false } }, [])
   useDidShow(() => { if (hasCustomerSession()) void load() })
   const ready = !!name.trim() && agreed
+  const membershipPending = profile?.memberLinkStatus === 'REVIEW_REQUIRED'
   function validate() {
     if (!customerActionAvailable()) return false
     if (!name.trim()) { setError(t('请填写您的姓名或称呼。')); return false }
@@ -53,8 +54,9 @@ export default function CustomerProfileCard({ onChanged, showWallet = true, requ
   }
   return <View className='customer-profile-card'>
     <View className='profile-card-header'><View><View className='profile-card-title'>{profile?.complete ? profile.name : t('完善客户资料')}</View><View className='profile-card-caption'>{profile?.phoneVerified ? t('{phone} · 微信手机号已授权', { phone: profile.phone }) : t(memberEdition ? '授权本人手机号，关联已有会员档案。' : '留下称呼与联系电话，让门店更好地接待您。')}</View></View>
-      {profile && <Text className={`profile-member ${profile.memberVerified ? 'is-member' : ''}`}>{profile.memberVerified ? t(profile.memberGrade) || t('会员') : t(memberEdition ? '会员资料待核实' : '非会员')}</Text>}
+      {profile && <Text className={`profile-member ${profile.memberVerified ? 'is-member' : ''} ${membershipPending ? 'is-pending' : ''}`}>{profile.memberVerified ? t(profile.memberGrade) || t('会员') : t(membershipPending ? '会员关联待核实' : memberEdition ? '会员资料待核实' : '非会员')}</Text>}
     </View>
+    {membershipPending && <View className='profile-card-note'>{t('手机号已授权，会员档案仍待核实。请向门店提供完整会员号或卡号，不代表您不是会员或余额为零。')}</View>}
     {profile?.memberVerified&&<View className='profile-card-note'>{profile.memberStoreName?t('会员归属门店：{store}',{store:t(profile.memberStoreName)}):t(memberEdition ? '会员归属门店待核实。' : '会员归属门店待核实，不影响预约。')}{!memberEdition && <View>{t('会员可选择其他门店预约；项目与接待按到店门店安排。')}</View>}</View>}
     {profile && (expanded || !profile.complete) && <View className='profile-card-form'>
       <View className='profile-field'><Text>{t("姓名 / 称呼")}</Text><Input value={name} maxlength={40} placeholder={t('请输入您的姓名或称呼')} disabled={busy} onInput={event => { dirty.current = true; setName(event.detail.value); setError('') }} /></View>

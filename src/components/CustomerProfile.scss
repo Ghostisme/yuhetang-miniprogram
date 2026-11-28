@@ -4,8 +4,9 @@
   .profile-card-header > view, .profile-card-header > div { min-width: 0; flex: 1; }
   .profile-card-title { color: #344f3e; font-size: 32px; font-weight: 600; overflow-wrap: anywhere; }
   .profile-card-caption { margin-top: 12px; color: #768172; font-size: 24px; line-height: 1.7; }
-  .profile-member { flex-shrink: 0; padding: 6px 15px; border-radius: 25px; background: #f2f3ee; color: #737d70; font-size: 23px; }
+  .profile-member { box-sizing: border-box; flex-shrink: 0; max-width: 44%; padding: 6px 15px; border-radius: 25px; background: #f2f3ee; color: #737d70; font-size: 23px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .profile-member.is-member { color: #80602c; background: #f6efdf; }
+  .profile-member.is-pending { color: #80602c; background: #f6efdf; }
   .profile-card-form { margin-top: 25px; padding-top: 25px; border-top: 1px solid #edf0e8; }
   .profile-field > text, .profile-field > span { display: block; margin-bottom: 14px; font-size: 26px; color: #4b5e4e; }
   .profile-field input, .profile-field taro-input-core { box-sizing: border-box; width: 100%; height: 88px; padding: 0 22px; border: 1px solid #d9e1d3; border-radius: 12px; background: #fafbf7; font-size: 28px; color: #344f3e; }
