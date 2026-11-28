@@ -21,10 +21,10 @@ const records = [
 ]
 const errors = [], unknown = [], checks = [], contexts = []
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
-async function fixture(locale = 'zh', width = 390, { signedIn = true, verified = true, empty = false, expired = false, sourceOnly = false } = {}) {
+async function fixture(locale = 'zh', width = 390, { signedIn = true, verified = true, empty = false, expired = false, sourceOnly = false, pendingLink = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true })
   contexts.push(context); context.setDefaultTimeout(10000)
-  const state = { calls: [], profile: { ...profileFixture, phoneVerified: verified, complete: verified }, failWallet: false, expired, empty, sourceState: 'READY' }
+  const state = { calls: [], profile: { ...profileFixture, phoneVerified: verified, complete: verified, ...(pendingLink ? { memberVerified: false, memberStatus: 'NON_MEMBER', memberGrade: '', memberStoreId: '', memberStoreName: '', memberLinkStatus: 'REVIEW_REQUIRED' } : {}) }, failWallet: false, expired, empty, sourceState: 'READY' }
   await context.addInitScript(({ locale, signedIn }) => {
     if (location.origin !== 'http://127.0.0.1:5196') return
     if (!localStorage.getItem('user-locale')) localStorage.setItem('user-locale', JSON.stringify({ data: locale }))
@@ -156,6 +156,29 @@ try {
       assert(!state.calls.some(call => call.includes('/wallets') || call.includes('/consumption-records')))
       assert.match(await active(page).innerText(), /会员档案匹配与查询/)
       checks.push('No balance/history reads before separate phone authorization; profile consent matches membership purpose')
+    } finally { await context.close() }
+  }
+  for (const locale of ['zh', 'en', 'ja']) for (const width of [320, 390]) {
+    const { page, context, state } = await fixture(locale, width, { pendingLink: true })
+    try {
+      await visit(page, 'profile/index', '.profile-page')
+      const badge = active(page).locator('.profile-member.is-pending')
+      await badge.getByText(tr('会员关联待核实', locale), { exact: true }).waitFor()
+      await active(page).getByText(tr('手机号已授权，会员档案仍待核实。请向门店提供完整会员号或卡号，不代表您不是会员或余额为零。', locale), { exact: true }).waitFor()
+      assert(await badge.evaluate(node => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1), 'Pending member badge wraps without truncation')
+      const boxes = await active(page).locator('.profile-card-header').evaluate(node => {
+        const name = node.querySelector('.profile-card-title').getBoundingClientRect(), badge = node.querySelector('.profile-member').getBoundingClientRect()
+        return { nameRight: name.right, badgeLeft: badge.left }
+      })
+      assert(boxes.nameRight <= boxes.badgeLeft, 'Pending badge does not overlap the customer name')
+      await fit(page, `${locale}/${width} pending membership`)
+      await page.screenshot({ path: resolve(output, `pending-link-${locale}-${width}.png`) })
+      assert(!state.calls.some(call => /\/wallets|\/consumption-records/.test(call)), 'Pending profile page does not fetch financial data')
+      state.profile = { ...profileFixture, memberLinkStatus: 'LINKED' }
+      await visit(page, 'profile/index', '.profile-page')
+      await active(page).locator('.profile-member.is-member').waitFor()
+      assert.equal(await active(page).locator('.profile-member.is-pending').count(), 0)
+      checks.push(`${locale}/${width}: pending membership is not shown as non-member or zero; badge wraps, no financial reads, re-entry reflects the confirmed link`)
     } finally { await context.close() }
   }
   {

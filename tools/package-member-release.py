@@ -57,7 +57,8 @@ def main():
     validation = {
         'releaseId': release, 'edition': 'member', 'appId': config['appid'], 'apiBase': 'https://mp-admin.hetuonian.cn',
         'sourceBaseCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
-        'sourceIsWorkingTreeSnapshot': True, 'sourceFiles': {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in sorted(source)},
+        'sourceIsWorkingTreeSnapshot': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).strip()),
+        'sourceFiles': {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in sorted(source)},
         'uploadedToWechat': False, 'productionChanged': False, 'realPhoneValidated': False,
         'typecheckAndTests': {'status': 'passed', 'tests': tests}, 'verification': reports,
         'files': {name: sha(data) for name, data in sorted(payload.items())},
