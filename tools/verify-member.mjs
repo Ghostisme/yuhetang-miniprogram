@@ -21,10 +21,10 @@ const records = [
 ]
 const errors = [], unknown = [], checks = [], contexts = []
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
-async function fixture(locale = 'zh', width = 390, { signedIn = true, verified = true, empty = false, expired = false } = {}) {
+async function fixture(locale = 'zh', width = 390, { signedIn = true, verified = true, empty = false, expired = false, sourceOnly = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true })
   contexts.push(context); context.setDefaultTimeout(10000)
-  const state = { calls: [], profile: { ...profileFixture, phoneVerified: verified, complete: verified }, failWallet: false, expired, empty }
+  const state = { calls: [], profile: { ...profileFixture, phoneVerified: verified, complete: verified }, failWallet: false, expired, empty, sourceState: 'READY' }
   await context.addInitScript(({ locale, signedIn }) => {
     if (location.origin !== 'http://127.0.0.1:5196') return
     if (!localStorage.getItem('user-locale')) localStorage.setItem('user-locale', JSON.stringify({ data: locale }))
@@ -50,15 +50,17 @@ async function fixture(locale = 'zh', width = 390, { signedIn = true, verified =
         return json(state.profile)
       }
       if (!verified) { unknown.push('Unverified account read: ' + path); return route.abort() }
+      if (path === '/api/me/member-source/refresh') return json({state: state.sourceState, enabled:true})
       if (path === '/api/me/wallets') {
         if (state.failWallet) return route.fulfill({ status: 500, headers, json: { message: '余额暂未加载' } })
+        if(sourceOnly)return json({dataSource:'KU52',localMaintenanceEnabled:false,accounts:state.empty?[]:accounts.filter(a=>a.source==='KU52').map(a=>({...a,id:'ku52-'+a.id})),totalFen:state.empty?null:460000,balanceKnown:!state.empty,lookupStatus:state.empty?'SOURCE_PENDING':'AVAILABLE',balanceScope:'KU52_ONLY',sourceSync:{enabled:state.sourceState!=='NOT_CONFIGURED',state:state.sourceState,lastSuccess:state.empty?undefined:new Date().toISOString(),stale:state.sourceState!=='READY',historyComplete:false}})
         return json({ accounts: state.empty ? [] : accounts, totalFen: state.empty ? null : 680000, balanceKnown: !state.empty, lookupStatus: state.empty ? 'MEMBERSHIP_PENDING' : 'AVAILABLE', balanceScope: 'LOCAL_AND_SOURCE_CARDS', sourceSync: { enabled: false } })
       }
       if (/^\/api\/me\/wallets\/[^/]+\/entries$/.test(path)) return json({ items: [], total: 0 })
       if (path === '/api/me/wallet-service') return json({ available: false, bound: false })
       if (path === '/api/me/consumption-records') {
-        const store = url.searchParams.get('storeId'), items = state.empty ? [] : records.filter(record => !store || record.storeId === store)
-        return json({ items, total: items.length, page: 1, pageSize: 20, stores: [{ id: 'shanghai', name: '上海中心店' }, { id: 'yuyao', name: '余姚路店' }], asOf: new Date().toISOString(), scope: 'RECORDED_ONLY', historyComplete: false, sourceSync: { enabled: false } })
+        const store = url.searchParams.get('storeId'), items = state.empty ? [] : records.filter(record => (!sourceOnly||record.source==='KU52')&&(!store || record.storeId === store))
+        return json({ dataSource:sourceOnly?'KU52':'LOCAL',localMaintenanceEnabled:!sourceOnly,items, total: items.length, page: 1, pageSize: 20, stores: [{ id: 'shanghai', name: '上海中心店' }, { id: 'yuyao', name: '余姚路店' }], asOf: new Date().toISOString(), scope:sourceOnly?'KU52_ONLY':'RECORDED_ONLY', historyComplete: false, sourceSync: { enabled: sourceOnly, state:state.sourceState, lastSuccess:new Date().toISOString(),historyComplete:false } })
       }
       if (path.startsWith('/api/me/consumption-records/')) return json(records.find(record => record.id === path.split('/').at(-1)))
       unknown.push(req.method() + ' ' + path)
@@ -188,6 +190,32 @@ try {
       assert.equal(await active(page).locator('.balance-summary-amount').count(), 0)
       checks.push('Expired login clears personal data and returns to the public member view')
     } finally { await context.close() }
+  }
+  for (const locale of ['zh','en','ja']) {
+    const {page,context,state}=await fixture(locale,320,{sourceOnly:true})
+    try {
+      await visit(page,'wallet/index','.wallet-page')
+      await active(page).locator('.wallet-amount').filter({hasText:'4600.00'}).waitFor()
+      assert.equal(await active(page).locator('.wallet-account').count(),1)
+      await active(page).getByText(tr('仅显示酷鼠同步的储值卡，不叠加本地账本余额。',locale),{exact:true}).waitFor()
+      await Promise.all([page.waitForResponse(response=>new URL(response.url()).pathname==='/api/me/wallets'),active(page).locator('.wallet-refresh').click()])
+      assert(state.calls.includes('POST /api/me/member-source/refresh'))
+      await fit(page,locale+' source wallet')
+      state.empty=true;state.sourceState='NOT_CONFIGURED'
+      await active(page).locator('.wallet-refresh').click()
+      await active(page).getByText(tr('酷鼠查询尚未连接，请联系门店核对；暂未查到不代表余额为零。',locale),{exact:true}).waitFor()
+      assert.equal(await active(page).locator('.wallet-amount').count(),0)
+      await fit(page,locale+' missing source')
+      await page.screenshot({path:resolve(output,`ku52-missing-${locale}.png`)})
+      state.empty=false;state.sourceState='READY'
+      await visit(page,'consumption/index','.consumption-page')
+      await active(page).locator('.consumption-card').waitFor()
+      assert.equal(await active(page).locator('.consumption-card').count(),1)
+      await active(page).getByText(tr('消费记录来自酷鼠，日期和门店仅筛选已同步记录；未展示不代表没有消费。',locale),{exact:true}).waitFor()
+      await fit(page,locale+' source history')
+      await page.screenshot({path:resolve(output,`ku52-history-${locale}.png`)})
+      checks.push(`${locale}/320: source-only card and history, force-refresh endpoint, untranslated fallback absent, missing source never shown as zero`)
+    } finally {await context.close()}
   }
   assert.deepEqual(errors, []); assert.deepEqual(unknown, [])
   const report = { status: 'passed', checkedAt: new Date().toISOString(), edition: 'member', liveApisUsed: false, realMessagesSent: false, realPaymentsUsed: false, checks, errors, unknown }

@@ -33,3 +33,10 @@ test('member requests allow real phone verification and personal account reads, 
     ['/api/auth/dev-customer', 'POST'], ['/api/me/profile/phone', 'GET'], ['/api/me/consumption-records/transaction-1', 'DELETE'],
   ]) assert.equal(memberRequestAllowed(path, method), false, method + ' ' + path)
 })
+
+// A source refresh requests a read-only sync; it must not enable money writes.
+test('member edition allows read-only source refresh but not local ledger writes', () => {
+  assert.equal(memberRequestAllowed('/api/me/member-source/refresh', 'POST'), true)
+  assert.equal(memberRequestAllowed('/api/me/member-source/refresh', 'PUT'), false)
+  assert.equal(memberRequestAllowed('/api/me/wallets/test/entries', 'POST'), false)
+})
