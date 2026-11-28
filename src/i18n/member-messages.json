@@ -1,48 +1,230 @@
 {
-  "会员中心": { "en": "Member centre", "ja": "会員センター" },
-  "我的资料": { "en": "My profile", "ja": "会員情報" },
-  "您的会员资料": { "en": "Your membership", "ja": "会員情報を" },
-  "随时安心查阅": { "en": "Always within reach", "ja": "いつでも確認" },
-  "余额 · 消费记录 · 个人资料": { "en": "Balances · History · Profile", "ja": "残高・利用履歴・会員情報" },
-  "返回会员中心": { "en": "Back to member centre", "ja": "会員センターに戻る" },
-  "当前版本提供会员资料、余额与消费记录查询。": { "en": "This version provides membership, balance and transaction enquiries.", "ja": "このバージョンでは会員情報、残高、利用履歴を確認できます。" },
-  "请在微信小程序内登录后查询会员资料。": { "en": "Sign in within the WeChat mini program to view your membership.", "ja": "会員情報を確認するには、WeChatミニプログラムでログインしてください。" },
-  "请先同意将资料用于会员档案匹配与查询。": { "en": "Please consent to using your details to match and view your membership.", "ja": "会員情報の照合と確認に個人情報を使用することに同意してください。" },
-  "授权本人手机号，关联已有会员档案。": { "en": "Verify your own mobile number to link your membership.", "ja": "ご本人の電話番号を認証して、既存の会員情報と連携します。" },
-  "会员归属门店待核实。": { "en": "Your membership store is awaiting verification.", "ja": "会員登録店舗を確認中です。" },
-  "同意将姓名与授权手机号用于会员档案匹配与查询": { "en": "I agree to use my name and verified mobile number to match and view my membership", "ja": "氏名と認証済み電話番号を会員情報の照合と確認に使用することに同意します" },
-  "按门店和日期，查阅已发生的消费。": { "en": "Find past transactions by store and date.", "ja": "店舗や日付で過去の利用履歴を確認できます。" },
-  "退出后不会删除您的会员资料、余额与消费记录。": { "en": "Signing out will keep your membership, balances and transaction history.", "ja": "ログアウトしても会員情報、残高、利用履歴は削除されません。" },
-  "余额、消费与资料，清楚掌握。": { "en": "Your balances, history and profile, in one place.", "ja": "残高、利用履歴、会員情報をひとまとめに。" },
-  "您好，{name}": { "en": "Hello, {name}", "ja": "{name} 様、こんにちは" },
-  "会员朋友": { "en": "member", "ja": "会員" },
-  "您的会员服务": { "en": "YOUR MEMBERSHIP", "ja": "会員サービス" },
-  "一处查看，心中有数。": { "en": "A clearer view of your account.", "ja": "ひと目でわかる、ご自分の情報。" },
-  "登录并授权本人手机号，关联已有会员卡与消费记录。": { "en": "Sign in and verify your own mobile number to link existing cards and transaction history.", "ja": "ログイン後、ご本人の電話番号を認証すると、既存の会員カードや利用履歴と連携できます。" },
-  "登录会员中心": { "en": "Sign in", "ja": "ログイン" },
-  "仅向本人展示关联的会员信息。": { "en": "Linked membership information is visible only to you.", "ja": "連携した会員情報はご本人にのみ表示されます。" },
-  "按卡号与门店查看余额明细": { "en": "View balances by card and store", "ja": "カード番号と店舗ごとの残高を確認" },
-  "查询历史消费，按日期与门店筛选": { "en": "Filter past transactions by date and store", "ja": "日付や店舗で利用履歴を絞り込み" },
-  "维护称呼与授权手机号": { "en": "Manage your name and verified mobile number", "ja": "お名前と認証済み電話番号を管理" },
-  "查询说明": { "en": "About your account data", "ja": "表示データについて" },
-  "数据来自已登记或已同步的会员档案，未查询到账户不代表余额为零。": { "en": "Data comes from recorded or synced membership files. A missing account does not mean its balance is zero.", "ja": "登録済みまたは同期済みの会員情報を表示します。口座が見つからなくても、残高がゼロとは限りません。" },
-  "如信息有误，请联系为您登记会员资料的门店核对。": { "en": "If any information is incorrect, contact the store that registered your membership.", "ja": "情報に誤りがある場合は、会員登録を行った店舗にご確認ください。" },
-  "会员查询服务": { "en": "Membership enquiries", "ja": "会員情報の確認" },
-  "本版本提供本人会员资料、已关联会员卡余额和历史消费记录查询，以及姓名或称呼维护。展示范围以已登记、已迁入或已同步的数据为准。": { "en": "This version lets you view your membership, linked card balances and past transactions, and update your name. It displays recorded, migrated or synced data.", "ja": "このバージョンでは、ご本人の会員情報、連携済みカードの残高、利用履歴を確認し、お名前を変更できます。登録済み、移行済み、同期済みのデータを表示します。" },
-  "账号与授权": { "en": "Account and consent", "ja": "アカウントと同意" },
-  "查看个人信息需要微信登录。姓名或称呼由您填写，手机号由您单独授权，用于匹配您本人的会员档案。请勿使用他人账号或手机号查询。": { "en": "Sign in with WeChat to view personal information. Enter your own name and separately authorize your mobile number to match your membership. Do not use another person's account or number.", "ja": "個人情報の確認にはWeChatログインが必要です。お名前をご入力のうえ、ご本人の電話番号の利用を個別に許可すると、会員情報を照合します。他人のアカウントや電話番号は使用しないでください。" },
-  "余额与记录核对": { "en": "Checking balances and history", "ja": "残高と履歴の照合" },
-  "页面显示数据更新时间。未查询到账户不代表余额为零；记录不完整或金额有疑问，请联系原登记门店核对。本版本不办理充值、扣款或退款。": { "en": "The page shows when data was updated. A missing account does not mean a zero balance. For missing records or disputed amounts, contact your original store. This version does not process top-ups, debits or refunds.", "ja": "データの更新日時を表示します。口座が見つからなくても残高がゼロとは限りません。履歴の不足や金額の疑問は登録店舗にご確認ください。このバージョンではチャージ、引き落とし、返金は行いません。" },
-  "资料管理与联系": { "en": "Managing your information", "ja": "個人情報の管理とお問い合わせ" },
-  "您可以在“我的资料”修改称呼、重新授权手机号或退出登录。如需更正、删除个人资料或注销账号，请联系为您登记会员资料的门店。退出登录不会删除已有会员数据。": { "en": "In My profile, update your name, reauthorize your mobile number or sign out. For other corrections, deletion or account closure, contact the store that registered your membership. Signing out does not delete membership data.", "ja": "会員情報画面でお名前の変更、電話番号の再認証、ログアウトができます。その他の訂正、削除、退会をご希望の場合は登録店舗にご連絡ください。ログアウトしても会員データは削除されません。" },
-  "微信登录身份": { "en": "WeChat sign-in identity", "ja": "WeChatログイン情報" },
-  "仅在您主动同意协议并点击登录后，使用微信临时登录凭证识别客户账号。登录不会自动取得您的手机号、头像或昵称。": { "en": "Only after you accept the agreement and choose to sign in do we use a temporary WeChat credential to identify your account. Signing in does not automatically provide your mobile number, avatar or nickname.", "ja": "規約に同意してログインを選択された場合にのみ、WeChatの一時認証情報でアカウントを識別します。ログインだけで電話番号、画像、ニックネームを自動取得することはありません。" },
-  "姓名与手机号": { "en": "Name and mobile number", "ja": "氏名と電話番号" },
-  "姓名或称呼由您主动填写；手机号在您单独授权后取得并保存，用于关联本人会员资料、会员卡及消费记录。拒绝授权时仍可查看本版本的公开说明与协议。": { "en": "You enter your name voluntarily. Your mobile number is collected and saved only with separate consent, to link your membership, cards and transactions. Without this consent, public information and agreements remain accessible.", "ja": "お名前はご自身で入力します。電話番号は個別の同意後にのみ取得・保存し、ご本人の会員情報、カード、利用履歴の連携に使用します。同意しない場合も公開説明と規約を閲覧できます。" },
-  "会员数据查询": { "en": "Viewing membership data", "ja": "会員データの確認" },
-  "登录并授权手机号后，仅查询与本人客户档案关联的会员资料、各卡余额及已发生的消费记录。数据可来自门店登记、历史迁移及原会员系统同步；查询不会产生扣款。": { "en": "After sign-in and mobile authorization, you can view only membership data, card balances and past transactions linked to your own profile. Data may come from store records, migration or the former membership system. Enquiries do not debit your account.", "ja": "ログインと電話番号の認証後、ご本人の会員情報、カード残高、利用済みの履歴のみを確認できます。データは店舗登録、過去データの移行、旧会員システムとの同期に基づきます。確認による引き落としはありません。" },
-  "资料更正与注销": { "en": "Corrections and account closure", "ja": "情報の訂正と退会" },
-  "您可在“我的资料”修改称呼、重新授权手机号或退出登录。更正、删除个人资料及账号注销，请联系为您登记会员资料的门店；退出登录不会删除服务器中的会员与消费记录。": { "en": "Use My profile to update your name, reauthorize your number or sign out. For corrections, deletion or account closure, contact your registering store. Signing out does not delete membership or transaction records on the server.", "ja": "会員情報画面でお名前の変更、電話番号の再認証、ログアウトができます。個人情報の訂正、削除、退会は登録店舗にご連絡ください。ログアウトしてもサーバー上の会員情報や利用履歴は削除されません。" },
-  "微信隐私保护指引": { "en": "WeChat privacy notice", "ja": "WeChatプライバシーガイド" },
-  "涉及个人信息的具体处理规则，请同时查阅微信小程序展示的《用户隐私保护指引》。如对资料使用有疑问，请联系门店核实后再继续操作。": { "en": "Also read the User Privacy Protection Guidelines shown by WeChat for detailed rules on personal information. Contact your store with any questions before proceeding.", "ja": "個人情報の取り扱いの詳細は、WeChatミニプログラムに表示されるプライバシーガイドもご確認ください。情報の利用について疑問がある場合は、店舗に確認してから操作を続けてください。" }
+  "会员中心": {
+    "en": "Member centre",
+    "ja": "会員センター"
+  },
+  "我的资料": {
+    "en": "My profile",
+    "ja": "会員情報"
+  },
+  "您的会员资料": {
+    "en": "Your membership",
+    "ja": "会員情報を"
+  },
+  "随时安心查阅": {
+    "en": "Always within reach",
+    "ja": "いつでも確認"
+  },
+  "余额 · 消费记录 · 个人资料": {
+    "en": "Balances · History · Profile",
+    "ja": "残高・利用履歴・会員情報"
+  },
+  "返回会员中心": {
+    "en": "Back to member centre",
+    "ja": "会員センターに戻る"
+  },
+  "当前版本提供会员资料、余额与消费记录查询。": {
+    "en": "This version provides membership, balance and transaction enquiries.",
+    "ja": "このバージョンでは会員情報、残高、利用履歴を確認できます。"
+  },
+  "请在微信小程序内登录后查询会员资料。": {
+    "en": "Sign in within the WeChat mini program to view your membership.",
+    "ja": "会員情報を確認するには、WeChatミニプログラムでログインしてください。"
+  },
+  "请先同意将资料用于会员档案匹配与查询。": {
+    "en": "Please consent to using your details to match and view your membership.",
+    "ja": "会員情報の照合と確認に個人情報を使用することに同意してください。"
+  },
+  "授权本人手机号，关联已有会员档案。": {
+    "en": "Verify your own mobile number to link your membership.",
+    "ja": "ご本人の電話番号を認証して、既存の会員情報と連携します。"
+  },
+  "会员归属门店待核实。": {
+    "en": "Your membership store is awaiting verification.",
+    "ja": "会員登録店舗を確認中です。"
+  },
+  "同意将姓名与授权手机号用于会员档案匹配与查询": {
+    "en": "I agree to use my name and verified mobile number to match and view my membership",
+    "ja": "氏名と認証済み電話番号を会員情報の照合と確認に使用することに同意します"
+  },
+  "按门店和日期，查阅已发生的消费。": {
+    "en": "Find past transactions by store and date.",
+    "ja": "店舗や日付で過去の利用履歴を確認できます。"
+  },
+  "退出后不会删除您的会员资料、余额与消费记录。": {
+    "en": "Signing out will keep your membership, balances and transaction history.",
+    "ja": "ログアウトしても会員情報、残高、利用履歴は削除されません。"
+  },
+  "余额、消费与资料，清楚掌握。": {
+    "en": "Your balances, history and profile, in one place.",
+    "ja": "残高、利用履歴、会員情報をひとまとめに。"
+  },
+  "您好，{name}": {
+    "en": "Hello, {name}",
+    "ja": "{name} 様、こんにちは"
+  },
+  "会员朋友": {
+    "en": "member",
+    "ja": "会員"
+  },
+  "您的会员服务": {
+    "en": "YOUR MEMBERSHIP",
+    "ja": "会員サービス"
+  },
+  "一处查看，心中有数。": {
+    "en": "A clearer view of your account.",
+    "ja": "ひと目でわかる、ご自分の情報。"
+  },
+  "登录并授权本人手机号，关联已有会员卡与消费记录。": {
+    "en": "Sign in and verify your own mobile number to link existing cards and transaction history.",
+    "ja": "ログイン後、ご本人の電話番号を認証すると、既存の会員カードや利用履歴と連携できます。"
+  },
+  "登录会员中心": {
+    "en": "Sign in",
+    "ja": "ログイン"
+  },
+  "仅向本人展示关联的会员信息。": {
+    "en": "Linked membership information is visible only to you.",
+    "ja": "連携した会員情報はご本人にのみ表示されます。"
+  },
+  "按卡号与门店查看余额明细": {
+    "en": "View balances by card and store",
+    "ja": "カード番号と店舗ごとの残高を確認"
+  },
+  "查询历史消费，按日期与门店筛选": {
+    "en": "Filter past transactions by date and store",
+    "ja": "日付や店舗で利用履歴を絞り込み"
+  },
+  "维护称呼与授权手机号": {
+    "en": "Manage your name and verified mobile number",
+    "ja": "お名前と認証済み電話番号を管理"
+  },
+  "查询说明": {
+    "en": "About your account data",
+    "ja": "表示データについて"
+  },
+  "数据来自已登记或已同步的会员档案，未查询到账户不代表余额为零。": {
+    "en": "Data comes from recorded or synced membership files. A missing account does not mean its balance is zero.",
+    "ja": "登録済みまたは同期済みの会員情報を表示します。口座が見つからなくても、残高がゼロとは限りません。"
+  },
+  "如信息有误，请联系为您登记会员资料的门店核对。": {
+    "en": "If any information is incorrect, contact the store that registered your membership.",
+    "ja": "情報に誤りがある場合は、会員登録を行った店舗にご確認ください。"
+  },
+  "会员查询服务": {
+    "en": "Membership enquiries",
+    "ja": "会員情報の確認"
+  },
+  "本版本提供本人会员资料、已关联会员卡余额和历史消费记录查询，以及姓名或称呼维护。展示范围以已登记、已迁入或已同步的数据为准。": {
+    "en": "This version lets you view your membership, linked card balances and past transactions, and update your name. It displays recorded, migrated or synced data.",
+    "ja": "このバージョンでは、ご本人の会員情報、連携済みカードの残高、利用履歴を確認し、お名前を変更できます。登録済み、移行済み、同期済みのデータを表示します。"
+  },
+  "账号与授权": {
+    "en": "Account and consent",
+    "ja": "アカウントと同意"
+  },
+  "查看个人信息需要微信登录。姓名或称呼由您填写，手机号由您单独授权，用于匹配您本人的会员档案。请勿使用他人账号或手机号查询。": {
+    "en": "Sign in with WeChat to view personal information. Enter your own name and separately authorize your mobile number to match your membership. Do not use another person's account or number.",
+    "ja": "個人情報の確認にはWeChatログインが必要です。お名前をご入力のうえ、ご本人の電話番号の利用を個別に許可すると、会員情報を照合します。他人のアカウントや電話番号は使用しないでください。"
+  },
+  "余额与记录核对": {
+    "en": "Checking balances and history",
+    "ja": "残高と履歴の照合"
+  },
+  "页面显示数据更新时间。未查询到账户不代表余额为零；记录不完整或金额有疑问，请联系原登记门店核对。本版本不办理充值、扣款或退款。": {
+    "en": "The page shows when data was updated. A missing account does not mean a zero balance. For missing records or disputed amounts, contact your original store. This version does not process top-ups, debits or refunds.",
+    "ja": "データの更新日時を表示します。口座が見つからなくても残高がゼロとは限りません。履歴の不足や金額の疑問は登録店舗にご確認ください。このバージョンではチャージ、引き落とし、返金は行いません。"
+  },
+  "资料管理与联系": {
+    "en": "Managing your information",
+    "ja": "個人情報の管理とお問い合わせ"
+  },
+  "您可以在“我的资料”修改称呼、重新授权手机号或退出登录。如需更正、删除个人资料或注销账号，请联系为您登记会员资料的门店。退出登录不会删除已有会员数据。": {
+    "en": "In My profile, update your name, reauthorize your mobile number or sign out. For other corrections, deletion or account closure, contact the store that registered your membership. Signing out does not delete membership data.",
+    "ja": "会員情報画面でお名前の変更、電話番号の再認証、ログアウトができます。その他の訂正、削除、退会をご希望の場合は登録店舗にご連絡ください。ログアウトしても会員データは削除されません。"
+  },
+  "微信登录身份": {
+    "en": "WeChat sign-in identity",
+    "ja": "WeChatログイン情報"
+  },
+  "仅在您主动同意协议并点击登录后，使用微信临时登录凭证识别客户账号。登录不会自动取得您的手机号、头像或昵称。": {
+    "en": "Only after you accept the agreement and choose to sign in do we use a temporary WeChat credential to identify your account. Signing in does not automatically provide your mobile number, avatar or nickname.",
+    "ja": "規約に同意してログインを選択された場合にのみ、WeChatの一時認証情報でアカウントを識別します。ログインだけで電話番号、画像、ニックネームを自動取得することはありません。"
+  },
+  "姓名与手机号": {
+    "en": "Name and mobile number",
+    "ja": "氏名と電話番号"
+  },
+  "姓名或称呼由您主动填写；手机号在您单独授权后取得并保存，用于关联本人会员资料、会员卡及消费记录。拒绝授权时仍可查看本版本的公开说明与协议。": {
+    "en": "You enter your name voluntarily. Your mobile number is collected and saved only with separate consent, to link your membership, cards and transactions. Without this consent, public information and agreements remain accessible.",
+    "ja": "お名前はご自身で入力します。電話番号は個別の同意後にのみ取得・保存し、ご本人の会員情報、カード、利用履歴の連携に使用します。同意しない場合も公開説明と規約を閲覧できます。"
+  },
+  "会员数据查询": {
+    "en": "Viewing membership data",
+    "ja": "会員データの確認"
+  },
+  "登录并授权手机号后，仅查询与本人客户档案关联的会员资料、各卡余额及已发生的消费记录。数据可来自门店登记、历史迁移及原会员系统同步；查询不会产生扣款。": {
+    "en": "After sign-in and mobile authorization, you can view only membership data, card balances and past transactions linked to your own profile. Data may come from store records, migration or the former membership system. Enquiries do not debit your account.",
+    "ja": "ログインと電話番号の認証後、ご本人の会員情報、カード残高、利用済みの履歴のみを確認できます。データは店舗登録、過去データの移行、旧会員システムとの同期に基づきます。確認による引き落としはありません。"
+  },
+  "资料更正与注销": {
+    "en": "Corrections and account closure",
+    "ja": "情報の訂正と退会"
+  },
+  "您可在“我的资料”修改称呼、重新授权手机号或退出登录。更正、删除个人资料及账号注销，请联系为您登记会员资料的门店；退出登录不会删除服务器中的会员与消费记录。": {
+    "en": "Use My profile to update your name, reauthorize your number or sign out. For corrections, deletion or account closure, contact your registering store. Signing out does not delete membership or transaction records on the server.",
+    "ja": "会員情報画面でお名前の変更、電話番号の再認証、ログアウトができます。個人情報の訂正、削除、退会は登録店舗にご連絡ください。ログアウトしてもサーバー上の会員情報や利用履歴は削除されません。"
+  },
+  "微信隐私保护指引": {
+    "en": "WeChat privacy notice",
+    "ja": "WeChatプライバシーガイド"
+  },
+  "涉及个人信息的具体处理规则，请同时查阅微信小程序展示的《用户隐私保护指引》。如对资料使用有疑问，请联系门店核实后再继续操作。": {
+    "en": "Also read the User Privacy Protection Guidelines shown by WeChat for detailed rules on personal information. Contact your store with any questions before proceeding.",
+    "ja": "個人情報の取り扱いの詳細は、WeChatミニプログラムに表示されるプライバシーガイドもご確認ください。情報の利用について疑問がある場合は、店舗に確認してから操作を続けてください。"
+  },
+  "酷鼠查询尚未连接，请联系门店核对；暂未查到不代表余额为零。": {
+    "en": "The Ku52 connection is not ready. Contact your store; missing data does not mean a zero balance.",
+    "ja": "酷鼠への接続が未完了です。店舗にご確認ください。未取得は残高ゼロを意味しません。"
+  },
+  "请先核实手机号，再查询酷鼠会员资料。": {
+    "en": "Verify your mobile number before looking up your Ku52 membership.",
+    "ja": "電話番号を確認してから酷鼠の会員情報をご確認ください。"
+  },
+  "酷鼠最近查询暂无储值卡": {
+    "en": "No stored-value cards found in the last Ku52 check",
+    "ja": "直近の酷鼠照会ではプリペイドカードが見つかりませんでした"
+  },
+  "酷鼠会员资料待查询": {
+    "en": "Ku52 membership lookup pending",
+    "ja": "酷鼠の会員情報を照会待ち"
+  },
+  "会员余额与消费以酷鼠为准，暂未查到请核对同步状态和手机号。": {
+    "en": "Balances and transactions are sourced from Ku52. Check the sync status and mobile number if no data appears.",
+    "ja": "残高と利用履歴は酷鼠に基づきます。未表示の場合は同期状況と電話番号をご確認ください。"
+  },
+  "小程序直接查询酷鼠同步数据，无需服务号绑定。": {
+    "en": "View synced Ku52 data here without linking an official account.",
+    "ja": "公式アカウントと連携せずに、ここで酷鼠の同期データを確認できます。"
+  },
+  "仅显示酷鼠同步的储值卡，不叠加本地账本余额。": {
+    "en": "Only stored-value cards synced from Ku52 are shown; local ledger balances are not added.",
+    "ja": "酷鼠から同期したカードのみ表示し、ローカル帳簿の残高は加算しません。"
+  },
+  "余额来自酷鼠最近一次成功同步；最新变动请以酷鼠和门店核实为准。": {
+    "en": "Balances reflect the last successful Ku52 sync. Confirm recent changes with Ku52 or your store.",
+    "ja": "残高は酷鼠からの最終同期時点のものです。最新の変更は酷鼠または店舗にご確認ください。"
+  },
+  "消费记录来自酷鼠，日期和门店仅筛选已同步记录；未展示不代表没有消费。": {
+    "en": "Transactions come from Ku52. Date and store filters apply to synced records only; missing records do not mean no purchases.",
+    "ja": "利用履歴は酷鼠から取得します。日付と店舗は同期済み履歴の絞り込み専用です。未表示は利用なしを意味しません。"
+  },
+  "请检查同步状态或调整筛选条件，详情请联系门店核对。": {
+    "en": "Check the sync status or adjust your filters. Contact your store for details.",
+    "ja": "同期状況や絞り込み条件をご確認ください。詳細は店舗へお問い合わせください。"
+  },
+  "酷鼠会员卡合计": {
+    "en": "Ku52 card total",
+    "ja": "酷鼠のカード残高合計"
+  }
 }

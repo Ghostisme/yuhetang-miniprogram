@@ -7,9 +7,9 @@ import { createVisibleRefresh } from '../utils/visible-refresh'
 export type MemberWalletAccount = { id: string; storeName: string; label: string; balanceFen: number; version: number; openingAsOf: string; updatedAt: string; source?: string; cardNumber?: string; memberNumber?: string; validity?: string; discount?: number }
 export type MemberWalletLookup = {
   accounts: MemberWalletAccount[]; asOf?: string
-  lookupStatus?: 'MEMBERSHIP_PENDING' | 'MIGRATION_PENDING' | 'AVAILABLE'
+  lookupStatus?: 'MEMBERSHIP_PENDING' | 'MIGRATION_PENDING' | 'SOURCE_PENDING' | 'AVAILABLE'
   memberVerified?: boolean; balanceKnown?: boolean; totalFen?: number | null
-  balanceScope?: 'MIGRATED_ACCOUNTS_ONLY' | 'LOCAL_AND_SOURCE_CARDS'; sourceSync?: MemberSync
+  balanceScope?: 'MIGRATED_ACCOUNTS_ONLY' | 'LOCAL_AND_SOURCE_CARDS' | 'KU52_ONLY'; dataSource?: 'KU52' | 'LOCAL'; localMaintenanceEnabled?: boolean; sourceSync?: MemberSync
 }
 
 /** Direct authenticated balance reads. Official-account binding is entirely optional. */
@@ -25,7 +25,16 @@ export function useMemberWallet(enabled: boolean) {
     receive: result => { setLookup(result); setFetchedAt(Date.now()); setError(''); setLoading(false) },
     fail: cause => { setError(cause instanceof Error ? cause.message : '余额暂未加载'); setLoading(false) },
   })
-  const refresh = () => active.current && hasCustomerSession() ? reader.current!.refresh() : Promise.resolve()
+  const refreshingSource = useRef(false)
+  async function refresh() {
+    if (!active.current || !hasCustomerSession() || refreshingSource.current) return
+    refreshingSource.current = true
+    try {
+      if (lookup?.dataSource === 'KU52') await request('/api/me/member-source/refresh', { method: 'POST' })
+      if (mounted.current && active.current) await reader.current!.refresh()
+    } catch (cause) { if (mounted.current) setError(cause instanceof Error ? cause.message : '余额暂未加载') }
+    finally { refreshingSource.current = false }
+  }
   function start() { if (mounted.current && visible.current && active.current && hasCustomerSession()) void reader.current!.start() }
   function stop() { reader.current!.stop() }
   function reset() { stop(); setLookup(null); setFetchedAt(0); setError(''); setLoading(false) }

@@ -11,7 +11,7 @@ export type ConsumptionRecord = {
 }
 export type ConsumptionLookup = {
   items: ConsumptionRecord[]; total: number; page: number; pageSize: number
-  stores: { id: string; name: string }[]; asOf: string; scope: 'RECORDED_ONLY'; historyComplete: boolean; sourceSync?: MemberSync
+  stores: { id: string; name: string }[]; asOf: string; scope: 'RECORDED_ONLY' | 'KU52_ONLY'; dataSource?: 'KU52' | 'LOCAL'; localMaintenanceEnabled?: boolean; historyComplete: boolean; sourceSync?: MemberSync
 }
 
 export function useConsumptionRecords(enabled: boolean, query: string) {
@@ -39,5 +39,15 @@ export function useConsumptionRecords(enabled: boolean, query: string) {
     if (process.env.TARO_ENV === 'h5') { visibility(); document.addEventListener('visibilitychange', visibility) }
     return () => { mounted.current = false; stop(); unwatch(); if (process.env.TARO_ENV === 'h5') document.removeEventListener('visibilitychange', visibility) }
   }, [])
-  return { data, loading, error, refresh: () => active.current && hasCustomerSession() ? reader.current!.refresh() : Promise.resolve() }
+  const refreshingSource = useRef(false)
+  async function refresh() {
+    if (!active.current || !hasCustomerSession() || refreshingSource.current) return
+    refreshingSource.current = true
+    try {
+      if (data?.dataSource === 'KU52') await request('/api/me/member-source/refresh', { method: 'POST' })
+      if (mounted.current && active.current) await reader.current!.refresh()
+    } catch (cause) { if (mounted.current) setError(cause instanceof Error ? cause.message : '消费记录暂未加载') }
+    finally { refreshingSource.current = false }
+  }
+  return { data, loading, error, refresh }
 }

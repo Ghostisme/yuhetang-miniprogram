@@ -24,6 +24,6 @@ export function memberRequestAllowed(path: string, method = 'GET'): boolean {
     || /^\/api\/me\/wallets\/[^/]+\/entries$/.test(route)
     || /^\/api\/me\/consumption-records\/[^/]+$/.test(route)
   if (method === 'PUT') return route === '/api/me/profile'
-  if (method === 'POST') return ['/api/auth/wechat', '/api/me/profile/phone', '/api/me/wallet-service/code'].includes(route)
+  if (method === 'POST') return ['/api/auth/wechat', '/api/me/profile/phone', '/api/me/wallet-service/code', '/api/me/member-source/refresh'].includes(route)
   return method === 'DELETE' && route === '/api/me/wallet-service'
 }
